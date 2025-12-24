@@ -1,0 +1,62 @@
+﻿@model EF_POOII_GUSTAVO_ARIAS.Models.Seminario
+
+@{
+    ViewData["Title"] = "Detalle del Seminario";
+}
+
+<h2>Detalle del Seminario</h2>
+
+@if (Model == null)
+{
+    <div class="alert alert-danger">
+        No se encontró el seminario.
+    </div>
+}
+else
+{
+    <table class="table table-bordered">
+        <tr>
+            <th>Código</th>
+            <td>@Model.CodigoSeminario</td>
+        </tr>
+        <tr>
+            <th>Curso</th>
+            <td>@Model.NombreCurso</td>
+        </tr>
+        <tr>
+            <th>Horario</th>
+            <td>@Model.HorarioClase</td>
+        </tr>
+        <tr>
+            <th>Capacidad Disponible</th>
+            <td>@Model.Capacidad</td>
+        </tr>
+    </table>
+
+    <hr />
+
+    <h4>Registrar Asistencia</h4>
+
+    <form asp-action="RegistrarAsistencia" method="post">
+        <!-- Código del seminario (oculto) -->
+        <input type="hidden" name="codigoSeminario" value="@Model.CodigoSeminario" />
+
+        <div class="form-group">
+            <label>Código del Estudiante</label>
+            <input type="number"
+                   name="codigoEstudiante"
+                   class="form-control"
+                   required />
+        </div>
+
+        <br />
+
+        <button type="submit" class="btn btn-success">
+            Registrar
+        </button>
+
+        <a asp-action="SeminariosDisponibles" class="btn btn-secondary">
+            Volver
+        </a>
+    </form>
+}

@@ -1,0 +1,45 @@
+﻿@model IEnumerable<EF_POOII_GUSTAVO_ARIAS.Models.Seminario>
+
+@{
+    ViewData["Title"] = "Seminarios Disponibles";
+}
+
+<h2>Seminarios con cupos disponibles</h2>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Código</th>
+            <th>Curso</th>
+            <th>Horario</th>
+            <th>Capacidad</th>
+            <th>Acción</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.CodigoSeminario</td>
+                <td>@item.NombreCurso</td>
+                <td>@item.HorarioClase</td>
+                <td>@item.Capacidad</td>
+                <td>
+                    <a asp-controller="Seminario"
+                       asp-action="Detalle"
+                       asp-route-codigo="@item.CodigoSeminario"
+                       class="btn btn-primary btn-sm">
+                        Ver Detalle
+                    </a>
+                    <a asp-action="Detalle"
+                       asp-route-codigo="@item.CodigoSeminario"
+                       class="btn btn-primary btn-sm">
+                        Seleccionar
+                    </a>
+
+                </td>
+            </tr>
+        }
+    </tbody>
+
+</table>

@@ -1,0 +1,25 @@
+﻿@{
+    ViewData["Title"] = "Resultado";
+}
+
+@if (ViewBag.MensajeError != null)
+{
+    <div class="alert alert-danger">
+        <strong>Error:</strong> @ViewBag.MensajeError
+        @if (ViewBag.DetalleError != null)
+        {
+            <br />
+            <small>@ViewBag.DetalleError</small>
+        }
+    </div>
+}
+else
+{
+    <div class="alert alert-success">
+        @ViewBag.Mensaje
+    </div>
+}
+
+<a asp-action="SeminariosDisponibles" class="btn btn-primary">
+    Volver a Seminarios
+</a>
