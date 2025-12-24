@@ -1,0 +1,9 @@
+CREATE TABLE [dbo].[RegistroAsistencia] (
+    [NumeroRegistro]   INT  IDENTITY (1, 1) NOT NULL,
+    [CodigoSeminario]  INT  NOT NULL,
+    [CodigoEstudiante] INT  NOT NULL,
+    [FechaRegistro]    DATE CONSTRAINT [DF_FechaRegistro] DEFAULT (getdate()) NOT NULL,
+    CONSTRAINT [PK_RegistroAsistencia] PRIMARY KEY CLUSTERED ([CodigoSeminario] ASC, [CodigoEstudiante] ASC),
+    CONSTRAINT [FK_RegistroAsistencia_Seminario] FOREIGN KEY ([CodigoSeminario]) REFERENCES [dbo].[Seminario] ([CodigoSeminario])
+);
+

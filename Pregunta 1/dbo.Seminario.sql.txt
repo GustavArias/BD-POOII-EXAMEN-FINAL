@@ -1,0 +1,18 @@
+CREATE TABLE [dbo].[Seminario] (
+    [CodigoSeminario] INT           NOT NULL,
+    [NombreCurso]     VARCHAR (100) NOT NULL,
+    [HorarioClase]    VARCHAR (50)  NOT NULL,
+    [Capacidad]       INT           NOT NULL,
+    CONSTRAINT [PK_Seminario] PRIMARY KEY CLUSTERED ([CodigoSeminario] ASC),
+    CONSTRAINT [CK_Seminario_Capacidad] CHECK ([Capacidad]>=(0))
+);
+
+
+INSERT INTO Seminario (CodigoSeminario, NombreCurso, HorarioClase, Capacidad)
+VALUES
+(1, 'Programación en C++', 'Lunes y Miércoles 08:00-10:00', 25),
+(2, 'Base de Datos SQL', 'Martes y Jueves 10:00-12:00', 30),
+(3, 'Ingeniería de Software', 'Lunes y Viernes 14:00-16:00', 20),
+(4, 'Redes de Computadoras', 'Miércoles 16:00-18:00', 15),
+(5, 'Sistemas Operativos', 'Martes 08:00-10:00', 10),
+(6, 'Seguridad Informática', 'Viernes 10:00-13:00', 12);

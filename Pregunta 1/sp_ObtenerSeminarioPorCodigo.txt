@@ -1,0 +1,12 @@
+CREATE PROCEDURE sp_ObtenerSeminarioPorCodigo
+    @CodigoSeminario INT
+AS
+BEGIN
+    SELECT 
+        CodigoSeminario,
+        NombreCurso,
+        HorarioClase,
+        Capacidad
+    FROM Seminario
+    WHERE CodigoSeminario = @CodigoSeminario;
+END;

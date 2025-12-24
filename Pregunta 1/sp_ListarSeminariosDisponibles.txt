@@ -1,0 +1,11 @@
+CREATE PROCEDURE sp_ListarSeminariosDisponibles
+AS
+BEGIN
+    SELECT 
+        CodigoSeminario,
+        NombreCurso,
+        HorarioClase,
+        Capacidad
+    FROM Seminario
+    WHERE Capacidad > 0;
+END;

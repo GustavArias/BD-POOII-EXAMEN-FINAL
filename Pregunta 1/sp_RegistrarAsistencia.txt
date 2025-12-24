@@ -1,0 +1,29 @@
+CREATE PROCEDURE sp_RegistrarAsistencia
+    @CodigoSeminario INT,
+    @CodigoEstudiante INT,
+    @NumeroRegistro INT OUTPUT
+AS
+BEGIN
+    BEGIN TRANSACTION;
+
+    INSERT INTO RegistroAsistencia (
+        CodigoSeminario,
+        CodigoEstudiante,
+        FechaRegistro
+    )
+    VALUES (
+        @CodigoSeminario,
+        @CodigoEstudiante,
+        GETDATE()
+    );
+
+    SET @NumeroRegistro = SCOPE_IDENTITY();
+
+    
+    UPDATE Seminario
+    SET Capacidad = Capacidad - 1
+    WHERE CodigoSeminario = @CodigoSeminario
+      AND Capacidad > 0;
+
+    COMMIT TRANSACTION;
+END;
